@@ -1,14 +1,7 @@
 module.exports = {
   darkMode: ["class"],
   content: [],
-  safelist: [
-    'alert-success',
-    'alert-info',
-    'alert-error',
-    'alert-warning',
-    'pg-bg-danger',
-    'pg-bg-success',
-  ],
+  safelist: [],
   theme: {
     extend: {
       aspectRatio: {

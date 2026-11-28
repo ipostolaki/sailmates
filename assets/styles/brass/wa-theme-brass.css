@@ -12,8 +12,7 @@
  * Brand source: ./tokens.css (raw brass hex + --color-* roles).
  * Dark ships first; light block can be added later under .wa-theme-brass.wa-light.
  *
- * See: plans-cursor/upcoming/pegasus_to_webawesome_templates.plan.md (Theming architecture)
- *      .cursor/skills/webawesome-design/references/theming.md
+ * See: .cursor/skills/webawesome-design/references/theming.md
  */
 
 @import "./tokens.css";

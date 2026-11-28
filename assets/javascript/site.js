@@ -3,5 +3,4 @@
 import './posthog';
 import './htmx';
 import './mock-i18n';
-import './alpine';
 import './logout';

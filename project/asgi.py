@@ -1,5 +1,5 @@
 """
-ASGI config for Django Boilerplate project.
+ASGI config for Sailmates.
 
 It exposes the ASGI callable as a module-level variable named ``application``.
 

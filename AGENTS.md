@@ -1,6 +1,6 @@
 # Agent notes — Sailmates
 
-Django/Pegasus 2026.8 app with Web Awesome public chrome (`templates/web/wa_base.html`), HTMX, Alpine, Vite.
+Django app with Web Awesome public chrome (`templates/web/wa_base.html`), HTMX, and Vite.
 
 ## Run
 
@@ -16,7 +16,7 @@ Huey Python + compose service are kept but the worker is not started in dev/prod
 
 ## UI
 
-New public pages extend `web/wa_base.html`. Account pages use `templates/account/`. Prefer Web Awesome components over DaisyUI.
+New public pages extend `web/wa_base.html`. Account pages use `templates/account/`. Prefer Web Awesome components.
 
 ## Apps to keep using
 

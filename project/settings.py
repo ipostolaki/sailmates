@@ -1,5 +1,5 @@
 """
-Django settings for Django Boilerplate project.
+Django settings for Sailmates.
 
 For more information on this file, see
 https://docs.djangoproject.com/en/stable/topics/settings/
@@ -69,12 +69,10 @@ DJANGO_APPS = [
 THIRD_PARTY_APPS = [
     "allauth",  # allauth account/registration management
     "allauth.account",
-    "allauth.socialaccount",
     "django_htmx",
     "django_vite",
     "rest_framework",
     "drf_spectacular",
-    "waffle",
     "huey.contrib.djhuey",
     "huey.contrib.djhuey.stats",
     "channels",
@@ -103,15 +101,10 @@ MIDDLEWARE = [
     "allauth.account.middleware.AccountMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "waffle.middleware.WaffleMiddleware",
 ]
 
 
 # Template/HTML reload: Vite HMR only (djangoTemplatesFullReload in vite.config.ts). See README.
-# django-browser-reload is intentionally unused.
-# if DEBUG:
-#     INSTALLED_APPS.append("django_browser_reload")
-#     MIDDLEWARE.append("django_browser_reload.middleware.BrowserReloadMiddleware")
 
 ROOT_URLCONF = "project.urls"
 
@@ -486,8 +479,6 @@ else:
         "filename": str(Path(tempfile.gettempdir()) / "sailmates-huey-stats-immediate.db"),
     }
 
-
-# Pegasus config
 
 # Used in the template context processors to set the project metadata in the HTML.
 PROJECT_METADATA = {

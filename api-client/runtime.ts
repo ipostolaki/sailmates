@@ -1,8 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Django Boilerplate
- * The original SaaS Boilerplate for Django, trusted by thousands.
+ * Sailmates
+ * Sailmates API client.
  *
  * The version of the OpenAPI document: 0.1.0
  * 

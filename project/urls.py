@@ -1,4 +1,4 @@
-"""Django Boilerplate URL Configuration
+"""Sailmates URL Configuration
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/stable/topics/http/urls/
@@ -47,10 +47,6 @@ urlpatterns = [
     path("api/schema/swagger-ui/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
     path("api/schema/redoc/", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-
-# Add browser reload URL if the middleware is enabled (matches middleware check in settings.py)
-if "django_browser_reload.middleware.BrowserReloadMiddleware" in settings.MIDDLEWARE:
-    urlpatterns.insert(0, path("__reload__/", include("django_browser_reload.urls")))
 
 # Add Vite proxy URLs in dev mode
 if settings.DEBUG and getattr(settings, "DJANGO_VITE", {}).get("default", {}).get("dev_mode"):

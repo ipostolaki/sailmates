@@ -131,8 +131,6 @@ npm-dev: ## Runs npm dev
 npm-type-check: ## Runs the type checker on the front end TypeScript code
 	@npm run type-check
 
-upgrade: migrations migrate npm-install npm-dev  ## Run after a Pegasus upgrade to update requirements, migrate the database, and rebuild the front end
-
 .PHONY: help
 .DEFAULT_GOAL := help
 

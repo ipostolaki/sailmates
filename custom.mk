@@ -1,4 +1,4 @@
-# you can use this file to add custom make targets and avoid conflicting with the main Pegasus makefile
+# Custom make targets that won't be overwritten if Makefile is regenerated.
 
 your-cmd: ## A custom command
 	@echo "Your custom command!"
