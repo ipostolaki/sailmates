@@ -1,0 +1,17 @@
+{% load i18n %}
+{% load form_tags %}
+<div class="wa-stack wa-gap-m">
+  <h2>{% translate "My Details" %}</h2>
+  <form method="post" class="wa-stack wa-gap-m">
+    {% csrf_token %}
+    {% render_text_input form.email %}
+    {% if user.emailaddress_set.count > 1 %}
+      <p><a href="{% url "account_email" %}">{% translate "Manage email addresses" %}</a></p>
+    {% endif %}
+    {% render_text_input form.first_name %}
+    {% render_text_input form.last_name %}
+    <div>
+      <wa-button type="submit" variant="brand">{% translate "Save" %}</wa-button>
+    </div>
+  </form>
+</div>

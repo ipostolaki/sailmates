@@ -1,0 +1,12 @@
+{% if POSTHOG_API_KEY %}
+<script>
+  window.__POSTHOG_CONFIG = {
+    apiKey: "{{ POSTHOG_API_KEY|escapejs }}",
+    apiHost: "{{ POSTHOG_HOST|escapejs }}",
+    {% if user.is_authenticated %}
+    userId: "{{ user.pk|escapejs }}",
+    {% if user.email %}userEmail: "{{ user.email|escapejs }}",{% endif %}
+    {% endif %}
+  };
+</script>
+{% endif %}

@@ -1,0 +1,24 @@
+{% extends "emails/branded_base.html" %}
+
+{% block email_body %}
+  <div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:26px;color:#b8b0a4;">
+    {% block message_body %}{% endblock %}
+  </div>
+  {% block cta %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="outlook-group-fix">
+          <tr>
+            <td align="center" bgcolor="#d4a574" style="border-radius:8px;background-color:#d4a574;mso-line-height-rule:exactly;">
+              <a href="{% block cta_link %}{% endblock %}" target="_blank" style="display:inline-block;padding:14px 28px;font-family:Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;line-height:22px;color:#140f0a;text-decoration:none;border-radius:8px;">
+                {% block cta_text %}{% endblock %}
+              </a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+  {% endblock %}
+{% endblock %}

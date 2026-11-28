@@ -1,0 +1,166 @@
+# Production Docker Compose (Gunicorn + WhiteNoise + Caddy TLS). Huey is defined but opted out.
+# File: docker-compose.prod.yml — dedicated Scaleway Instance only (binds :80/:443).
+# Do not run on the shared LAB VPS (labgen Caddy owns those ports).
+# Use: docker compose -f docker-compose.prod.yml up -d --build
+# Host ports and secrets: .env — see .env.prod.example.
+# Project name defaults to the directory name; override with COMPOSE_PROJECT_NAME.
+#
+# Do not env_file the host .env into web/huey: DATABASE_URL / REDIS_URL / MONGODB_URL there
+# are 127.0.0.1 ports for host tools. Container services must use docker-network hostnames below.
+
+x-django-prod-env: &django-prod-env
+  # No default: prod must fail loudly rather than boot with a shared insecure key.
+  SECRET_KEY: ${SECRET_KEY}
+  DEBUG: "False"
+  # Loads project/settings_production.py (security checklist settings). Without this the
+  # app refuses to start with DEBUG=False — see the guard at the bottom of settings.py.
+  DJANGO_SETTINGS_MODULE: project.settings_production
+  DATABASE_URL: postgresql://postgres:postgres@db:5432/project
+  REDIS_URL: redis://redis:6379
+  MONGODB_URL: mongodb://mongo:27017
+  MONGODB_DB: sailmates
+  HUEY_STORAGE: postgres
+  EMAIL_SENDING_ENABLED: ${EMAIL_SENDING_ENABLED:-false}
+  EMAIL_HOST: ${EMAIL_HOST:-smtp.fastmail.com}
+  EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+  EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+
+services:
+  web:
+    build:
+      context: .
+      target: prod
+    image: sailmates-web:prod
+    restart: unless-stopped
+    # Localhost smoke-test only; public HTTPS enters via Caddy.
+    ports:
+      - "127.0.0.1:${WEB_HOST_PORT:-8001}:8001"
+    environment:
+      <<: *django-prod-env
+      ALLOWED_HOSTS: "*"
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-https://sailmates.local}
+      USE_SECURE_PROXY_SSL_HEADER: "True"
+      DJANGO_VITE_DEV_MODE: "False"
+      USE_HTTPS_IN_ABSOLUTE_URLS: "True"
+      # No default: migrations must fail loudly rather than publish the wrong public host.
+      SITE_DOMAIN: ${SITE_DOMAIN}
+      GOOGLE_ANALYTICS_ID: ${GOOGLE_ANALYTICS_ID:-}
+      POSTHOG_API_KEY: ${POSTHOG_API_KEY:-}
+      POSTHOG_HOST: ${POSTHOG_HOST:-https://eu.i.posthog.com}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mongo:
+        condition: service_started
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: "1.0"
+
+  huey:
+    # Kept for later. Not started by default — `docker compose --profile huey up`.
+    # Same image as web — do not add a second build. `docker compose up --build` builds web first.
+    profiles: ["huey"]
+    image: sailmates-web:prod
+    restart: unless-stopped
+    stop_grace_period: 120s
+    environment: *django-prod-env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mongo:
+        condition: service_started
+    command:
+      - /bin/sh
+      - -c
+      - /app/.venv/bin/python manage.py create_huey_tables && exec /app/.venv/bin/python manage.py run_huey
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+
+  # TLS edge — dedicated prod Instance only (binds host :80/:443).
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: "0.5"
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
+    # No Docker healthcheck: mongosh every 5s burned ~1 core on a small VPS.
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: "1.0"
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_DB=project
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}
+      interval: 2s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+
+  redis:
+    image: redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: bash -c 'exec 6<>/dev/tcp/redis/6379'
+      interval: 2s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: "0.5"
+
+volumes:
+  postgres_data:
+  redis_data:
+  mongo_data:
+  caddy_data:
+  caddy_config:

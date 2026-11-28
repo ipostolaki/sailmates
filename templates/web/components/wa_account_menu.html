@@ -1,0 +1,27 @@
+{% comment %}
+  Shared WA account menu (avatar + dropdown).
+  Parent page should set window.__SAILMATES_ACCOUNT (see wa_account_url_fields.html).
+{% endcomment %}
+{% load i18n %}
+<wa-dropdown id="account-menu" class="wa-account-menu" placement="bottom-end" distance="8">
+  <wa-button
+    slot="trigger"
+    class="site-topbar-account"
+    appearance="plain"
+    variant="neutral"
+    aria-label="Account menu"
+  >
+    <wa-avatar label="Account" shape="circle" style="--size: 2rem;"></wa-avatar>
+  </wa-button>
+  {% if user.is_authenticated %}
+    <wa-dropdown-item value="home">{% translate "Home" %}</wa-dropdown-item>
+    <wa-dropdown-item value="profile">{% translate "Account" %}</wa-dropdown-item>
+    <wa-dropdown-item value="logout">{% translate "Log out" %}</wa-dropdown-item>
+  {% else %}
+    <wa-dropdown-item value="signup">{% translate "Sign up" %}</wa-dropdown-item>
+    <wa-dropdown-item value="login">{% translate "Log in" %}</wa-dropdown-item>
+    {% if dev_auto_login_enabled and dev_auto_login_suppressed %}
+      <wa-dropdown-item value="devAutoLogin">{% translate "Dev: auto-login" %}</wa-dropdown-item>
+    {% endif %}
+  {% endif %}
+</wa-dropdown>

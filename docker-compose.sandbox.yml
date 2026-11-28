@@ -1,0 +1,113 @@
+# Isolated sandbox stack for Cursor Cloud Agents (and similar CI sandboxes).
+# Not for production (docker-compose.prod.yml).
+#
+# Seeds admin@ / dev@ accounts via bootstrap_dev_users (SEED_DEV_USERS=true) and auto-logs
+# the browser in as AUTO_LOGIN_DEV_USER (default: admin@sailmates.local).
+# No Huey worker: HUEY_STORAGE=immediate runs tasks in-process; do not run create_huey_tables.
+
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    container_name: sailmates-web-sandbox
+    ports:
+      - "${SANDBOX_WEB_PORT:-8000}:8000"
+    volumes:
+      - ./apps:/app/apps
+      - ./project:/app/project
+      - ./templates:/app/templates
+      - ./assets:/app/assets
+      - ./static:/app/static
+      - ./manage.py:/app/manage.py
+      - ./vite_proxy:/app/vite_proxy
+      - ./scripts:/app/scripts
+    environment:
+      - SECRET_KEY=django-insecure-sandbox-key
+      - DEBUG=True
+      - ALLOWED_HOSTS=*
+      - SITE_DOMAIN=${SITE_DOMAIN:-localhost:8000}
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/project
+      - MONGODB_URL=mongodb://mongo:27017
+      - MONGODB_DB=sailmates
+      - SEED_DEV_USERS=true
+      - AUTO_LOGIN_DEV_USER=admin@sailmates.local
+      - DJANGO_VITE_DEV_MODE=True
+      - DJANGO_VITE_HOST=localhost
+      - DJANGO_VITE_PORT=5173
+      - DJANGO_VITE_PROTOCOL=http
+      - HUEY_STORAGE=immediate
+    depends_on:
+      db:
+        condition: service_healthy
+      mongo:
+        condition: service_started
+    command: ["/bin/bash", "/app/scripts/entrypoint-sandbox.sh"]
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+          cpus: "1.0"
+
+  vite:
+    build:
+      context: .
+      target: dev
+    container_name: sailmates-vite-sandbox
+    ports:
+      - "${SANDBOX_VITE_PORT:-5173}:5173"
+    volumes:
+      - ./assets:/app/assets
+      - ./static:/app/static
+      - ./templates:/app/templates
+      - ./package.json:/app/package.json
+      - ./package-lock.json:/app/package-lock.json
+      - ./vite.config.ts:/app/vite.config.ts
+      - ./tailwind.config.js:/app/tailwind.config.js
+      - ./tsconfig.json:/app/tsconfig.json
+    environment:
+      - DJANGO_VITE_PORT=5173
+    command: npm run dev -- --host 0.0.0.0 --port 5173
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+
+  db:
+    image: postgres:17
+    container_name: sailmates-db-sandbox
+    volumes:
+      - sandbox_postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_DB=project
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "127.0.0.1:${SANDBOX_POSTGRES_PORT:-5434}:5432"
+    healthcheck:
+      test: pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}
+      interval: 2s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+
+  mongo:
+    image: mongo:7
+    container_name: sailmates-mongo-sandbox
+    volumes:
+      - sandbox_mongo_data:/data/db
+    ports:
+      - "127.0.0.1:${SANDBOX_MONGO_PORT:-27018}:27017"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+
+volumes:
+  sandbox_postgres_data:
+  sandbox_mongo_data:

@@ -1,0 +1,56 @@
+{% load i18n %}
+{% if is_paginated %}
+  <div hx-target="#list-content" class="wa-cluster wa-justify-content-center">
+    <wa-button-group label="{% translate 'Pagination' %}">
+      <wa-button
+        size="s"
+        appearance="outlined"
+        variant="neutral"
+        {% if page_obj.has_previous %}
+          {% querystring page=page_obj.previous_page_number as previous_page %}
+          hx-get="{{ previous_page }}"
+          hx-push-url="true"
+        {% else %}
+          disabled
+        {% endif %}
+      >
+        <wa-icon name="chevron-left" label="{% translate 'Previous' %}"></wa-icon>
+      </wa-button>
+      {% for num in elided_page_range %}
+        {% querystring page=num as num_page %}
+        <wa-button
+          size="s"
+          {% if num == page_obj.number %}
+            variant="brand"
+            appearance="accent"
+          {% else %}
+            variant="neutral"
+            appearance="outlined"
+          {% endif %}
+          {% if num != page_obj.number and num != page_obj.paginator.ELLIPSIS %}
+            hx-get="{{ num_page }}"
+            hx-push-url="true"
+          {% elif num == page_obj.paginator.ELLIPSIS %}
+            disabled
+          {% endif %}
+        >
+          {{ num }}
+        </wa-button>
+      {% endfor %}
+      <wa-button
+        size="s"
+        appearance="outlined"
+        variant="neutral"
+        {% if page_obj.has_next %}
+          {% querystring page=page_obj.next_page_number as next_page %}
+          hx-get="{{ next_page }}"
+          hx-push-url="true"
+        {% else %}
+          disabled
+        {% endif %}
+      >
+        <wa-icon name="chevron-right" label="{% translate 'Next' %}"></wa-icon>
+      </wa-button>
+    </wa-button-group>
+  </div>
+{% endif %}

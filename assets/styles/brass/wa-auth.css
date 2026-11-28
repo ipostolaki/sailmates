@@ -1,0 +1,84 @@
+/*
+ * Auth card + form field chrome (in-page recipe).
+ * Theme tokens live in wa-theme-brass.css — keep this layout-only.
+ */
+
+.auth-screen {
+  min-height: calc(100dvh - var(--wa-space-3xl) * 3);
+  justify-content: center;
+  align-items: center;
+  padding: var(--wa-space-xl);
+  box-sizing: border-box;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 24rem;
+}
+
+.auth-card form.wa-stack,
+.auth-card .wa-stack {
+  width: 100%;
+}
+
+.auth-card input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='submit']):not([type='button']):not([type='reset']),
+.auth-card select,
+.auth-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-card wa-button {
+  width: 100%;
+}
+
+.auth-card wa-button::part(button) {
+  width: 100%;
+  justify-content: center;
+}
+
+.auth-card .auth-submit-row wa-button {
+  width: auto;
+}
+
+.auth-card .auth-submit-row wa-button::part(button) {
+  width: auto;
+}
+
+.wa-field {
+  width: 100%;
+}
+
+.wa-field > label {
+  font-weight: var(--wa-font-weight-semibold, 600);
+  color: var(--wa-color-text-normal);
+}
+
+.wa-field__help {
+  color: var(--wa-color-text-quiet);
+  font-size: var(--wa-font-size-s);
+}
+
+.wa-field .errorlist,
+.auth-card .errorlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--wa-color-danger-on-quiet);
+  font-size: var(--wa-font-size-s);
+}
+
+.auth-card a {
+  color: var(--wa-color-text-link);
+}
+
+.auth-muted {
+  color: var(--wa-color-text-quiet);
+  font-size: var(--wa-font-size-s);
+  text-align: center;
+}
+
+.auth-title {
+  text-align: center;
+  margin: 0;
+}

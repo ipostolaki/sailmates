@@ -1,0 +1,29 @@
+{% load meta_tags %}
+{% comment %}
+  Shared SEO / social-sharing head metadata for every base template.
+  Values come from PROJECT_METADATA plus the page_* context vars, so the
+  share card is identical no matter which base a page extends.
+
+  Per-page overrides: set page_title, page_description, page_image or
+  page_canonical_url in the view context. The <title> element stays in each
+  base template, because template blocks inside an include cannot be overridden
+  by a child template.
+{% endcomment %}
+{% if project_meta %}
+  {% with title=project_meta|get_title:page_title description=project_meta|get_description:page_description image=project_meta|get_image_url:page_image %}
+    <meta name="description" content="{{ description }}">
+    <meta name="keywords" content="{{ project_meta.KEYWORDS }}">
+    {# Square brand mark, so "summary" rather than "summary_large_image". #}
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ title }}">
+    <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:image" content="{{ image }}">
+    <meta property="og:title" content="{{ title }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ page_url }}" />
+    <meta property="og:image" content="{{ image }}" />
+    <meta property="og:description" content="{{ description }}" />
+    <meta property="og:site_name" content="{{ project_meta.NAME }}" />
+    <link rel="canonical" href="{% if page_canonical_url %}{{ page_canonical_url }}{% else %}{{ page_url }}{% endif %}">
+  {% endwith %}
+{% endif %}

@@ -1,0 +1,127 @@
+/* Thin shared brass UI primitives. Safe to import from React later. */
+@import "./tokens.css";
+
+/* —— Focus —— */
+.focus-ring:focus,
+.focus-ring:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+:where(.field-input, .btn):focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+/* —— Buttons —— */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.85rem 1.35rem;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-ink);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-primary-ink);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-muted);
+  border-color: var(--color-border);
+}
+
+.btn-ghost:hover {
+  color: var(--color-ink);
+  border-color: var(--color-primary-dim);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* —— Fields —— */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.field-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+  background: rgba(18, 22, 31, 0.85);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  padding: 0.95rem 1.1rem;
+  outline: none;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.field-input[type="email"] {
+  letter-spacing: 0.02em;
+}
+
+.field-input::placeholder {
+  color: var(--color-muted-faint);
+  letter-spacing: 0.02em;
+}
+
+.field-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+/* —— Alerts / status —— */
+.alert {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  min-height: 1.35em;
+  color: var(--color-primary-hover);
+}
+
+.alert[hidden] {
+  display: none;
+}
+
+.alert-info {
+  color: var(--color-primary-hover);
+}
+
+.alert-danger {
+  color: var(--color-danger);
+}

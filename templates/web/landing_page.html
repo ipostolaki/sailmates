@@ -1,0 +1,17 @@
+{% extends "web/wa_base.html" %}
+{% load i18n %}
+
+{% block body %}
+<main class="wa-stack wa-gap-xl" style="max-width: 40rem; margin: 3rem auto; padding: 0 1.5rem;">
+  <h1>{% translate "Sailmates" %}</h1>
+  <p class="lede">{% translate "Find crew. Share the boat. Placeholder landing copy." %}</p>
+  <div class="wa-cluster wa-gap-s">
+    {% if user.is_authenticated %}
+      <wa-button variant="brand" href="{% url 'users:user_profile' %}">{% translate "Account" %}</wa-button>
+    {% else %}
+      <wa-button variant="brand" href="{% url 'account_signup' %}">{% translate "Sign up" %}</wa-button>
+      <wa-button variant="neutral" appearance="outlined" href="{% url 'account_login' %}">{% translate "Log in" %}</wa-button>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

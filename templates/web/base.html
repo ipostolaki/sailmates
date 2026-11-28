@@ -1,0 +1,55 @@
+{% comment %}
+  Unused compatibility stub — no live template extends this.
+  Prefer web/wa_base.html for all pages. Kept so Pegasus upgrades that restore
+  this file do not collide unexpectedly.
+{% endcomment %}
+{% load static %}
+{% load django_vite %}
+{% load meta_tags %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <!--IE compatibility-->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!--Mobile friendly-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--CSRF cookie name, read by front-end JS (see assets/javascript/csrf.js)-->
+    <meta name="csrf-cookie-name" content="{{ csrf_cookie_name }}">
+{% block meta %}
+    <title>{% block page_title %}{{ project_meta|get_title:page_title }}{% endblock %}</title>
+{% include 'web/components/social_meta.html' %}
+{% endblock meta %}
+{% include 'web/components/favicon.html' %}
+    <link rel="stylesheet" href="{% vite_asset_url 'assets/styles/site-base.css' %}">
+    <link rel="stylesheet" href="{% vite_asset_url 'assets/styles/site-tailwind.css' %}">
+
+    {% if GOOGLE_ANALYTICS_ID %}
+        {% include 'web/components/google_analytics.html' %}
+    {% endif %}
+    {% include 'web/components/posthog_config.html' %}
+    {% vite_asset 'assets/javascript/site.js' %}
+    {% vite_hmr_client %}
+    <script>__cssFramework = 'tailwind';</script>
+    {% block page_head %}
+    {% endblock %}
+</head>
+<body class="bg-base-100" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+{% block body_wrapper %}
+{% block top_nav %}
+  {% include 'web/components/top_nav.html' %}
+{% endblock %}
+{% block messages %}
+  {% include 'web/components/messages.html' %}
+{% endblock messages %}
+{% block body %}
+{% endblock body %}
+{% block footer %}
+  {% include 'web/components/footer.html' %}
+{% endblock footer %}
+{% endblock body_wrapper %}
+  {% include 'web/components/messages-js.html' %}
+{% block page_js %}
+{% endblock page_js %}
+</body>
+</html>

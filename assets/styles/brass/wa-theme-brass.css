@@ -1,0 +1,129 @@
+/*
+ * Brass — first-class Web Awesome theme (.wa-theme-brass).
+ *
+ * Apply (html):  class="wa-theme-brass wa-dark"
+ * Do not also set wa-theme-default once this theme is active.
+ *
+ * Load order (Vite):
+ *   1. @awesome.me/webawesome/dist/styles/themes/default.css  (layers + free palette)
+ *   2. this file
+ *   3. primitives / page CSS
+ *
+ * Brand source: ./tokens.css (raw brass hex + --color-* roles).
+ * Dark ships first; light block can be added later under .wa-theme-brass.wa-light.
+ *
+ * See: plans-cursor/upcoming/pegasus_to_webawesome_templates.plan.md (Theming architecture)
+ *      .cursor/skills/webawesome-design/references/theming.md
+ */
+
+@import "./tokens.css";
+
+@layer wa-theme {
+  /*
+   * Dark scheme — product default.
+   * Selectors mirror WA shipped themes so .wa-dark + .wa-theme-brass win over
+   * default.css's generic .wa-dark color map.
+   */
+  .wa-theme-brass.wa-dark,
+  .wa-dark.wa-theme-brass,
+  .wa-theme-brass.wa-dark .wa-invert,
+  .wa-light .wa-theme-brass.wa-invert {
+    color-scheme: dark;
+    color: var(--wa-color-text-normal);
+
+    /* Surfaces & text */
+    --wa-color-surface-default: var(--color-surface);
+    --wa-color-surface-raised: var(--color-surface-elevated);
+    --wa-color-surface-lowered: #06080d;
+    --wa-color-surface-border: var(--color-border);
+
+    --wa-color-text-normal: var(--color-ink);
+    --wa-color-text-quiet: var(--color-muted);
+    --wa-color-text-link: var(--color-primary-hover);
+
+    --wa-color-overlay-modal: color-mix(in oklab, black 60%, transparent);
+    --wa-color-overlay-inline: color-mix(in oklab, var(--color-muted-faint) 18%, transparent);
+
+    --wa-color-shadow: color-mix(in oklab, #000 55%, transparent);
+
+    --wa-color-focus: var(--color-primary);
+
+    --wa-color-mix-hover: oklch(from currentColor calc(1 - l) c h) 18%;
+    --wa-color-mix-active: var(--wa-color-surface-default) 18%;
+
+    /* Brand → brass gold (full quiet/normal/loud so Default purple cannot leak) */
+    --wa-color-brand-fill-quiet: rgba(212, 165, 116, 0.12);
+    --wa-color-brand-fill-normal: rgba(212, 165, 116, 0.22);
+    --wa-color-brand-fill-loud: var(--color-primary);
+    --wa-color-brand-border-quiet: var(--color-border);
+    --wa-color-brand-border-normal: var(--color-primary-dim);
+    --wa-color-brand-border-loud: var(--color-primary);
+    --wa-color-brand-on-quiet: var(--color-primary-hover);
+    --wa-color-brand-on-normal: var(--color-primary-hover);
+    --wa-color-brand-on-loud: var(--color-primary-ink);
+
+    /* Success → heat bull */
+    --wa-color-success-fill-quiet: rgba(62, 207, 122, 0.12);
+    --wa-color-success-fill-normal: rgba(62, 207, 122, 0.22);
+    --wa-color-success-fill-loud: var(--color-success);
+    --wa-color-success-border-quiet: rgba(62, 207, 122, 0.25);
+    --wa-color-success-border-normal: rgba(62, 207, 122, 0.45);
+    --wa-color-success-border-loud: var(--color-success);
+    --wa-color-success-on-quiet: var(--color-success);
+    --wa-color-success-on-normal: #6ee7a0;
+    --wa-color-success-on-loud: #06140c;
+
+    /* Warning — warm amber aligned with brass */
+    --wa-color-warning-fill-quiet: rgba(232, 196, 154, 0.12);
+    --wa-color-warning-fill-normal: rgba(232, 196, 154, 0.22);
+    --wa-color-warning-fill-loud: var(--color-primary-hover);
+    --wa-color-warning-border-quiet: rgba(232, 196, 154, 0.25);
+    --wa-color-warning-border-normal: var(--color-primary-dim);
+    --wa-color-warning-border-loud: var(--color-primary-hover);
+    --wa-color-warning-on-quiet: var(--color-primary-hover);
+    --wa-color-warning-on-normal: #f0d9a8;
+    --wa-color-warning-on-loud: var(--color-primary-ink);
+
+    /* Danger → brass danger / heat bear */
+    --wa-color-danger-fill-quiet: rgba(212, 106, 106, 0.12);
+    --wa-color-danger-fill-normal: rgba(212, 106, 106, 0.22);
+    --wa-color-danger-fill-loud: var(--color-danger);
+    --wa-color-danger-border-quiet: rgba(212, 106, 106, 0.25);
+    --wa-color-danger-border-normal: var(--color-danger);
+    --wa-color-danger-border-loud: var(--color-danger-hot);
+    --wa-color-danger-on-quiet: var(--color-danger-hot);
+    --wa-color-danger-on-normal: var(--color-danger-hot);
+    --wa-color-danger-on-loud: #1a0a0a;
+
+    /* Neutral — dark ink surfaces */
+    --wa-color-neutral-fill-quiet: rgba(242, 235, 224, 0.06);
+    --wa-color-neutral-fill-normal: rgba(242, 235, 224, 0.12);
+    --wa-color-neutral-fill-loud: var(--color-ink);
+    --wa-color-neutral-border-quiet: var(--color-border);
+    --wa-color-neutral-border-normal: rgba(212, 165, 116, 0.35);
+    --wa-color-neutral-border-loud: var(--color-muted);
+    --wa-color-neutral-on-quiet: var(--color-muted);
+    --wa-color-neutral-on-normal: var(--color-ink);
+    --wa-color-neutral-on-loud: var(--color-surface);
+  }
+
+  /* Theme chrome (fonts, radius, form controls) — all schemes */
+  .wa-theme-brass,
+  .wa-theme-brass.wa-dark,
+  .wa-theme-brass.wa-light {
+    font-family: var(--wa-font-family-body);
+
+    --wa-font-family-body: var(--font-body);
+    --wa-font-family-heading: var(--font-display);
+    --wa-font-family-code: ui-monospace, monospace;
+    --wa-font-family-longform: var(--font-body);
+
+    /* Sharp brass controls */
+    --wa-border-radius-scale: 0.35;
+    --wa-form-control-border-radius: var(--radius-control);
+    --wa-form-control-background-color: var(--wa-color-surface-raised);
+    --wa-form-control-border-color: var(--wa-color-neutral-border-loud);
+    --wa-form-control-activated-color: var(--wa-color-brand-fill-loud);
+    --wa-form-control-label-color: var(--wa-color-text-normal);
+  }
+}

@@ -1,0 +1,13 @@
+/**
+ * First-paint canvas for brass / WA dark pages.
+ * Linked in <head> so the document is not white before JS-imported CSS arrives.
+ * Purely DevEx purpose: first-paint canvas for brass / WA dark pages.
+ */
+@import "./tokens.css";
+
+html,
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+}

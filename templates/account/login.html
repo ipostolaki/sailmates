@@ -1,0 +1,14 @@
+{% extends "account/base.html" %}
+{% load i18n %}
+{% load form_tags %}
+{% block page_title %}{% translate "Sign In" %}{% endblock %}
+{% block content %}
+  <h1 class="wa-heading-l auth-title">{% translate "Sign In" %}</h1>
+  <form class="wa-stack wa-gap-l" method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% render_field form.login %}
+    {% render_field form.password %}
+    <wa-button type="submit" variant="brand">{% translate "Sign In" %}</wa-button>
+  </form>
+{% endblock %}

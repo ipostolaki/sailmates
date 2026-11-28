@@ -1,0 +1,48 @@
+{% load i18n %}
+<div class="wa-app-nav-section wa-stack wa-gap-2xs">
+  <span class="wa-app-nav-title">{% translate "Application" %}</span>
+  <a
+    href="{% url 'web:home' %}"
+    data-drawer="close"
+    class="wa-app-nav-link wa-cluster wa-align-items-center wa-gap-s{% if active_tab == 'dashboard' %} wa-app-nav-link--active{% endif %}"
+    {% if active_tab == 'dashboard' %}aria-current="page"{% endif %}
+  >
+    <wa-icon name="house"></wa-icon>
+    <span>{% translate "Dashboard" %}</span>
+  </a>
+</div>
+{% if not user.is_anonymous %}
+<div class="wa-app-nav-section wa-stack wa-gap-2xs">
+  <span class="wa-app-nav-title">{% translate "My Account" %}</span>
+  <a
+    href="{% url 'users:user_profile' %}"
+    data-drawer="close"
+    class="wa-app-nav-link wa-cluster wa-align-items-center wa-gap-s{% if active_tab == 'profile' %} wa-app-nav-link--active{% endif %}"
+    {% if active_tab == 'profile' %}aria-current="page"{% endif %}
+  >
+    <wa-icon name="user"></wa-icon>
+    <span>{% translate "Account" %}</span>
+  </a>
+  {% if user.has_usable_password %}
+  <a
+    href="{% url 'account_change_password' %}"
+    data-drawer="close"
+    class="wa-app-nav-link wa-cluster wa-align-items-center wa-gap-s{% if 'accounts/password/change' in request.path %} wa-app-nav-link--active{% endif %}"
+    {% if 'accounts/password/change' in request.path %}aria-current="page"{% endif %}
+  >
+    <wa-icon name="key"></wa-icon>
+    <span>{% translate "Change Password" %}</span>
+  </a>
+  {% endif %}
+  <a
+    href="{% url 'account_logout' %}"
+    data-drawer="close"
+    data-logout-link
+    class="wa-app-nav-link wa-cluster wa-align-items-center wa-gap-s{% if 'accounts/logout' in request.path %} wa-app-nav-link--active{% endif %}"
+    {% if 'accounts/logout' in request.path %}aria-current="page"{% endif %}
+  >
+    <wa-icon name="right-from-bracket"></wa-icon>
+    <span>{% translate "Sign out" %}</span>
+  </a>
+</div>
+{% endif %}

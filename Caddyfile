@@ -1,0 +1,5 @@
+# Production edge. Replace hostnames for the real Sailmates domain.
+
+sailmates.local, www.sailmates.local {
+	reverse_proxy web:8001
+}

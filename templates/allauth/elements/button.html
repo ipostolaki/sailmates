@@ -1,0 +1,13 @@
+{% load allauth %}
+{% comment %} djlint:off {% endcomment %}
+<wa-button
+{% if attrs.href %}href="{{ attrs.href }}"{% else %}{% if attrs.type %}type="{{ attrs.type }}"{% else %}type="submit"{% endif %}{% endif %}
+{% if attrs.form %}form="{{ attrs.form }}"{% endif %}
+{% if attrs.id %}id="{{ attrs.id }}"{% endif %}
+{% if attrs.name %}name="{{ attrs.name }}"{% endif %}
+{% if attrs.value %}value="{{ attrs.value }}"{% endif %}
+{% if "danger" in attrs.tags %}variant="danger" appearance="outlined"{% elif "secondary" in attrs.tags %}variant="neutral" appearance="outlined"{% else %}variant="brand"{% endif %}
+>
+{% slot %}
+{% endslot %}
+</wa-button>

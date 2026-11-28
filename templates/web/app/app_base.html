@@ -1,0 +1,66 @@
+{% extends "web/wa_base.html" %}
+{% comment %}
+  Logged-in app shell — owns <wa-page>.
+  Extends wa_base for theme/assets only; overrides body_wrapper so wa-page
+  owns the viewport. Nav lives once in slot="navigation" (sidebar + mobile drawer).
+  Header: brand + account menu + mobile toggle — no duplicate nav links.
+{% endcomment %}
+{% load i18n %}
+{% load django_vite %}
+{% block page_head %}
+  {% vite_asset 'assets/javascript/wa-app.js' %}
+  {{ block.super }}
+{% endblock %}
+{% block body_wrapper %}
+<wa-page class="wa-app-page" mobile-breakpoint="920" disable-sticky="header">
+  {% include "web/components/wa_top_nav.html" with slot_header=True show_nav_toggle=True %}
+
+  <nav slot="navigation-header">
+    <strong>{% translate "Menu" %}</strong>
+  </nav>
+  <nav slot="navigation" class="wa-app-nav wa-stack wa-gap-m">
+    {% block sidebar-nav %}
+      {% include "web/components/app_nav.html" %}
+    {% endblock %}
+  </nav>
+
+  <main
+    class="wa-app-main wa-stack wa-gap-l"
+    hx-on::response-error="document.getElementById('htmx-error').hidden = false"
+  >
+    {% block messages %}
+      <div class="wa-app-messages">
+        {% include 'web/components/wa_messages.html' %}
+      </div>
+    {% endblock messages %}
+    {% block notifications %}
+    {% endblock %}
+    <wa-callout
+      id="htmx-error"
+      class="wa-app-htmx-error"
+      variant="danger"
+      appearance="filled-outlined"
+      hidden
+      role="alert"
+    >
+      <wa-icon slot="icon" name="circle-exclamation"></wa-icon>
+      <div class="wa-split wa-align-items-center wa-gap-m">
+        <span>{% translate "An error occurred while loading the content. Please try again." %}</span>
+        <wa-button
+          appearance="plain"
+          variant="neutral"
+          size="s"
+          type="button"
+          onclick="this.closest('wa-callout').hidden = true"
+        >
+          <wa-icon name="xmark" label="{% translate 'Dismiss' %}"></wa-icon>
+        </wa-button>
+      </div>
+    </wa-callout>
+    {% block app %}
+    {% endblock %}
+  </main>
+
+  {% include 'web/components/wa_footer.html' with slot_footer=True %}
+</wa-page>
+{% endblock body_wrapper %}

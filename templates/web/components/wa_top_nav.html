@@ -1,0 +1,23 @@
+{% comment %}
+  Shared site header (brand + account menu).
+  Public pages: {% include "web/components/wa_top_nav.html" %}
+  App shell (wa-page): {% include "web/components/wa_top_nav.html" with slot_header=True show_nav_toggle=True %}
+{% endcomment %}
+{% load i18n %}
+<header
+  {% if slot_header %}slot="header"{% endif %}
+  class="wa-chrome-bar wa-split wa-align-items-center{% if slot_header %} wa-app-header{% else %} wa-site-topbar{% endif %}"
+  id="{% if slot_header %}wa-app-header{% else %}wa-site-topbar{% endif %}"
+>
+  <div class="wa-site-topbar-start wa-cluster wa-align-items-center wa-gap-m">
+    {% if show_nav_toggle %}
+      <wa-button data-toggle-nav appearance="plain" variant="neutral" class="wa-mobile-only">
+        <wa-icon name="bars" label="{% translate 'Open menu' %}"></wa-icon>
+      </wa-button>
+    {% endif %}
+    {% include "web/components/wa_brand_lockup.html" %}
+  </div>
+  <div class="wa-site-topbar-end">
+    {% include "web/components/wa_account_menu.html" %}
+  </div>
+</header>

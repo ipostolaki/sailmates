@@ -1,0 +1,16 @@
+{% extends "web/wa_base.html" %}
+{% load static %}
+{% load i18n %}
+{% block body %}
+<main class="wa-base-main">
+  <section class="wa-flank wa-gap-xl wa-align-items-center">
+    <div>
+      <img src="{% static 'images/undraw/undraw_alert.svg' %}" alt="{% translate "Uh-Oh" %}" width="320" height="240">
+    </div>
+    <div class="wa-prose wa-stack wa-gap-s">
+      {% block error_details %}
+      {% endblock %}
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% load i18n %}
+{% comment %}
+  Shared site footer (landing, wa_base, app shell).
+  Optional: slot_footer=True for wa-page footer slot.
+{% endcomment %}
+<footer class="wa-site-footer"{% if slot_footer %} slot="footer"{% endif %}>
+  <p class="wa-site-footer-disclaimer">
+    Sailmates is a draft prototype. Placeholder disclaimer.
+  </p>
+  <p class="wa-site-footer-links">
+    <a href="{% url 'web:terms' %}">{% translate "Terms of Service" %}</a>
+  </p>
+  {% if app_version %}
+    <p class="wa-site-footer-version">Sailmates v{{ app_version }}</p>
+  {% endif %}
+</footer>
+

@@ -1,0 +1,91 @@
+{# Table-based, inline-styled shell for transactional mail and /email previews. #}
+{# Header art: favicon placeholder until Sailmates email lockup exists. #}
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="x-apple-disable-message-reformatting">
+    <title>{% block email_title %}Sailmates{% endblock %}</title>
+    <style type="text/css">
+      #outlook a { padding: 0; }
+      .ReadMsgBody { width: 100%; }
+      .ExternalClass { width: 100%; }
+      .ExternalClass * { line-height: 100%; }
+      body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+      table, td { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+      img { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+      p { margin: 0 0 16px; }
+      @media only screen and (max-width: 480px) {
+        u ~ div .email-container { min-width: 100vw; }
+      }
+    </style>
+    <!--[if mso]>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+    <![endif]-->
+    <!--[if lte mso 11]>
+    <style type="text/css">
+      .outlook-group-fix { width: 100% !important; }
+    </style>
+    <![endif]-->
+  </head>
+  <body style="margin:0;padding:0;background-color:#ebe6de;">
+    {% block preheader %}{% endblock %}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ebe6de;">
+      <tr>
+        <td align="center" style="padding:32px 16px;">
+          <table role="presentation" class="email-container outlook-group-fix" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;">
+            <tr>
+              <td style="border-radius:12px;border:1px solid rgba(212,165,116,0.25);padding:0;overflow:hidden;background-color:#171c28;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+                  <tr>
+                    <td align="center" style="padding:0;line-height:0;font-size:0;width:100%;background-color:#0c0f14;">
+                      <a
+                        href="{{ site_url }}"
+                        target="_blank"
+                        title="Sailmates home"
+                        style="text-decoration:none;display:block;width:100%;border:0;"
+                      >
+                        <img
+                          src="{{ header_image_url }}"
+                          width="558"
+                          height="120"
+                          alt="Sailmates"
+                          border="0"
+                          style="display:block;width:100%;max-width:100%;height:auto;border:0;"
+                        >
+                      </a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding:32px 28px;background-color:#171c28;">
+                      {% block email_body %}{% endblock %}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 8px 0;text-align:center;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#6e685f;">
+                {% block email_footer %}
+                <p style="margin:0 0 8px;">
+                  <a href="{{ site_url }}" style="color:#8a6a45;text-decoration:underline;">Sailmates</a>
+                  &nbsp;&middot;&nbsp;
+                  <a href="mailto:{{ contact_email }}" style="color:#8a6a45;text-decoration:underline;">{{ contact_email }}</a>
+                </p>
+                <p style="margin:0;">Find crew. Share the boat.</p>
+                {% endblock %}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

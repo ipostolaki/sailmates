@@ -1,0 +1,20 @@
+{% extends "web/wa_base.html" %}
+{% load django_vite %}
+{% comment %}
+  Auth shell: in-page card recipe (no nested wa-page). See webawesome-design
+  patterns.md — Login / auth card. Theme/chrome from wa_base; card CSS/JS via wa-auth.
+{% endcomment %}
+{% block page_head %}
+  {% vite_asset 'assets/javascript/wa-auth.js' %}
+  {% block auth_page_head %}{% endblock %}
+{% endblock %}
+{% block body %}
+<div class="auth-screen wa-stack">
+  <wa-card class="auth-card">
+    <div class="wa-stack wa-gap-l">
+      {% block content %}
+      {% endblock content %}
+    </div>
+  </wa-card>
+</div>
+{% endblock %}

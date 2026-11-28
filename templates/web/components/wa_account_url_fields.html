@@ -1,0 +1,9 @@
+{% comment %}
+  JSON object fields for window.__SAILMATES_ACCOUNT.
+{% endcomment %}
+signup: "{% url 'account_signup' %}",
+login: "{% url 'account_login' %}",
+home: "{% url 'web:home' %}",
+profile: "{% url 'users:user_profile' %}",
+logout: "{% url 'account_logout' %}"{% if dev_auto_login_enabled and dev_auto_login_suppressed %},
+devAutoLogin: "{% url 'users:enable_dev_auto_login' %}"{% endif %}

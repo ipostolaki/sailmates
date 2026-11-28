@@ -1,0 +1,5 @@
+{
+  "install": "chmod +x scripts/cloud-agent-dockerd.sh scripts/entrypoint-sandbox.sh && ./scripts/cloud-agent-dockerd.sh && make setup-env && make start-sandbox-bg && make npm-install-all",
+  "start": "chmod +x scripts/cloud-agent-dockerd.sh && ./scripts/cloud-agent-dockerd.sh && make start-sandbox-bg",
+  "terminals": []
+}

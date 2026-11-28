@@ -1,0 +1,57 @@
+{% comment %}
+  Theme/assets/chrome only — do NOT wrap children in <wa-page>.
+  <wa-page> belongs in app_base. Auth pages stay in-page cards (no nested pages).
+  Public chrome here is header-only (no navigation slot).
+{% endcomment %}
+{% load static %}
+{% load django_vite %}
+{% load meta_tags %}
+<!DOCTYPE html>
+<html lang="en" class="wa-theme-brass wa-dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-cookie-name" content="{{ csrf_cookie_name }}">
+{% block meta %}
+  <title>{% block page_title %}{{ project_meta|get_title:page_title }}{% endblock %}</title>
+  {% include 'web/components/social_meta.html' %}
+{% endblock meta %}
+  {% include 'web/components/brass_favicon.html' %}
+  {# Dark canvas before JS-imported theme/CSS (avoids white FOUC on full reload). #}
+  <link rel="stylesheet" href="{% vite_asset_url 'assets/styles/brass/critical.css' %}">
+  {% if GOOGLE_ANALYTICS_ID %}
+    {% include 'web/components/google_analytics.html' %}
+  {% endif %}
+  {% include 'web/components/posthog_config.html' %}
+  {% vite_hmr_client %}
+  {% vite_asset 'assets/javascript/wa-base.js' %}
+  {% block page_head %}
+  {% endblock %}
+</head>
+<body
+  data-static-base="{% get_static_prefix %}"
+  hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+>
+<script>
+  window.__SAILMATES_ACCOUNT = {
+    {% include "web/components/wa_account_url_fields.html" %}
+  };
+</script>
+{% block body_wrapper %}
+{% block top_nav %}
+  {% include 'web/components/wa_top_nav.html' %}
+{% endblock %}
+{% block messages %}
+  {% include 'web/components/wa_messages.html' %}
+{% endblock messages %}
+{% block body %}
+{% endblock body %}
+{% block footer %}
+  {% include 'web/components/wa_footer.html' %}
+{% endblock footer %}
+{% endblock body_wrapper %}
+{% block page_js %}
+{% endblock page_js %}
+</body>
+</html>

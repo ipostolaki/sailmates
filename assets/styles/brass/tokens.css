@@ -1,0 +1,65 @@
+/* Shared brass dark design tokens. Retokenize for Sailmates branding later. */
+
+:root {
+  /* Raw palette */
+  --bg: #0a0c12;
+  --bg-elev: #12161f;
+  --bg-panel: #171c28;
+  --ink: #f2ebe0;
+  --ink-soft: #b8b0a4;
+  --ink-faint: #6e685f;
+  --brass: #d4a574;
+  --brass-hot: #e8c49a;
+  --brass-dim: #8a6a45;
+  --line: rgba(212, 165, 116, 0.22);
+  --steel: #38bdf8;
+  --font-brand: system-ui, sans-serif;
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --max: 68rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Semantic roles — bridge for primitives, Web Awesome, future React */
+  --color-primary: var(--brass);
+  --color-primary-hover: var(--brass-hot);
+  --color-primary-dim: var(--brass-dim);
+  --color-primary-ink: #140f0a;
+  --color-danger: #d46a6a;
+  --color-danger-hot: #f87171;
+  --color-success: #3ecf7a;
+  --color-surface: var(--bg);
+  --color-surface-elevated: var(--bg-elev);
+  --color-surface-panel: var(--bg-panel);
+  --color-muted: var(--ink-soft);
+  --color-muted-faint: var(--ink-faint);
+  --color-border: var(--line);
+  --color-ink: var(--ink);
+  --focus-ring: 0 0 0 3px rgba(212, 165, 116, 0.15);
+  --radius-control: 2px;
+
+  /* Shared header chrome */
+  --chrome-border: #2a261c;
+  --radius-chrome: 10px;
+  --chrome-inset: 1.25rem;
+}
+
+html.brass-page {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.brass-page {
+    scroll-behavior: auto;
+  }
+}
+
+body.brass-body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}

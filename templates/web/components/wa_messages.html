@@ -1,0 +1,32 @@
+{% if messages %}
+  <div class="wa-site-messages wa-stack wa-gap-s" role="status" aria-live="polite">
+    {% for message in messages %}
+      {% if message.level_tag == 'error' %}
+        <wa-callout variant="danger" appearance="filled-outlined" class="{{ message.extra_tags }}">
+          <wa-icon slot="icon" name="circle-exclamation"></wa-icon>
+          {{ message }}
+        </wa-callout>
+      {% elif message.level_tag == 'warning' %}
+        <wa-callout variant="warning" appearance="filled-outlined" class="{{ message.extra_tags }}">
+          <wa-icon slot="icon" name="triangle-exclamation"></wa-icon>
+          {{ message }}
+        </wa-callout>
+      {% elif message.level_tag == 'success' %}
+        <wa-callout variant="success" appearance="filled-outlined" class="{{ message.extra_tags }}">
+          <wa-icon slot="icon" name="circle-check"></wa-icon>
+          {{ message }}
+        </wa-callout>
+      {% elif message.level_tag == 'debug' %}
+        <wa-callout variant="neutral" appearance="filled-outlined" class="{{ message.extra_tags }}">
+          <wa-icon slot="icon" name="gear"></wa-icon>
+          {{ message }}
+        </wa-callout>
+      {% else %}
+        <wa-callout variant="brand" appearance="filled-outlined" class="{{ message.extra_tags }}">
+          <wa-icon slot="icon" name="circle-info"></wa-icon>
+          {{ message }}
+        </wa-callout>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}

@@ -1,0 +1,114 @@
+/*
+ * Logged-in app shell (<wa-page> + navigation sidebar).
+ * Theme tokens: wa-theme-brass.css. Public chrome: wa-base.css.
+ */
+
+html,
+body {
+  min-height: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+wa-page.wa-app-page {
+  --menu-width: 15rem;
+}
+
+wa-page.wa-app-page[view='mobile'] {
+  --menu-width: auto;
+}
+
+wa-page.wa-app-page::part(header) {
+  padding: var(--chrome-inset, var(--wa-space-m));
+  background: transparent;
+  gap: 0;
+}
+
+/* Beat wa-page ::slotted([slot='header']) padding/background so glass can show. */
+wa-page.wa-app-page > header.wa-chrome-bar[slot='header'] {
+  width: 100%;
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+  gap: var(--wa-space-m);
+  background: color-mix(in srgb, var(--bg-elev, var(--wa-color-surface-raised)) 78%, transparent);
+  padding-block: var(--wa-space-s);
+  padding-inline: var(--wa-space-m);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  wa-page.wa-app-page > header.wa-chrome-bar[slot='header'] {
+    background: var(--bg-elev, var(--wa-color-surface-raised));
+  }
+}
+
+/* Brand wordmark: shared .logo-lockup from wa-brand.css (via wa-base.css) */
+
+.wa-app-nav-title {
+  font-size: var(--wa-font-size-xs);
+  font-weight: var(--wa-font-weight-semibold, 600);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wa-color-text-quiet);
+  padding-inline: var(--wa-space-s);
+  padding-block: var(--wa-space-2xs);
+}
+
+.wa-app-nav-link {
+  padding-block: var(--wa-space-s);
+  padding-inline: var(--wa-space-s);
+  border-radius: var(--wa-border-radius-m);
+  text-decoration: none;
+  color: var(--wa-color-text-normal);
+  font-size: var(--wa-font-size-m);
+  line-height: var(--wa-line-height-normal, 1.4);
+}
+
+.wa-app-nav-link:hover {
+  background: var(--wa-color-neutral-fill-quiet);
+  color: var(--wa-color-text-normal);
+}
+
+.wa-app-nav-link--active,
+.wa-app-nav-link[aria-current='page'] {
+  background: var(--wa-color-brand-fill-quiet);
+  color: var(--wa-color-brand-on-quiet);
+  font-weight: var(--wa-font-weight-semibold, 600);
+}
+
+.wa-app-nav-link wa-icon {
+  font-size: var(--wa-font-size-m);
+  width: 1em;
+  flex-shrink: 0;
+}
+
+.wa-app-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--max, 72rem);
+}
+
+.wa-app-messages {
+  width: 100%;
+}
+
+.wa-app-htmx-error[hidden] {
+  display: none !important;
+}
+
+/* Settings / profile content panel inside the app shell */
+.app-card {
+  box-sizing: border-box;
+  padding: var(--wa-space-l);
+  margin-block: var(--wa-space-s);
+  background: var(--wa-color-surface-raised, var(--wa-color-surface-default));
+  border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+  border-radius: var(--wa-border-radius-m);
+}
+
+@media (min-width: 64rem) {
+  .app-card {
+    padding: var(--wa-space-2xl);
+    margin-block-start: 0;
+    box-shadow: var(--wa-shadow-s, none);
+  }
+}

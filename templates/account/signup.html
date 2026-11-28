@@ -1,0 +1,36 @@
+{% extends "account/base.html" %}
+{% load i18n %}
+{% load form_tags %}
+{% block page_title %}{% translate "Sign Up" %}{% endblock %}
+{% block auth_page_head %}
+{% if turnstile_key %}
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
+{% endblock %}
+{% block content %}
+  <h1 class="wa-heading-l auth-title">{% translate "Sign Up" %}</h1>
+  <form class="wa-stack wa-gap-l" method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% render_field form.email %}
+    {% render_field form.password1 %}
+    {% if form.password2 %}
+      {% render_field form.password2 %}
+    {% endif %}
+    {% render_field form.terms_agreement %}
+    <div class="wa-visually-hidden" aria-hidden="true">
+      {% render_field form.phone_number_x %}
+    </div>
+    {% if turnstile_key %}
+    <div class="cf-turnstile" data-sitekey="{{ turnstile_key }}" data-response-field-name="turnstile_token"></div>
+    {{ form.turnstile_token.errors }}
+    {% endif %}
+    <wa-button type="submit" variant="brand">{% translate "Sign Up" %}</wa-button>
+  </form>
+  <p class="auth-muted">
+    {% translate "Already have account?" %}
+    <a href="{% url 'account_login' %}">
+      {% translate "Go to sign in." %}
+    </a>
+  </p>
+{% endblock %}

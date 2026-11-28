@@ -1,0 +1,11 @@
+{% comment %}
+  Shared site wordmark.
+{% endcomment %}
+<a
+  class="logo-lockup"
+  href="{% url 'web:home' %}"
+  title="{% if project_meta %}{{ project_meta.NAME }}{% else %}Sailmates{% endif %} home"
+  aria-label="{% if project_meta %}{{ project_meta.NAME }}{% else %}Sailmates{% endif %} — home"
+>
+  <span class="logo-name">{% if project_meta %}{{ project_meta.NAME }}{% else %}Sailmates{% endif %}</span>
+</a>
