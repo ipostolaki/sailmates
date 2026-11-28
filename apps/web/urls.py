@@ -8,6 +8,7 @@ app_name = "web"
 urlpatterns = [
     path("", views.home, name="home"),
     path("trips/<slug:slug>/", views.trip_detail, name="trip_detail"),
+    path("trips/<slug:slug>/reserve/", views.trip_reserve, name="trip_reserve"),
     path("terms/", TemplateView.as_view(template_name="web/terms.html"), name="terms"),
     path("robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain"), name="robots.txt"),
     # these views are just for testing error pages

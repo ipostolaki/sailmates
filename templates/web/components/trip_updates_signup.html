@@ -1,0 +1,25 @@
+{% load i18n %}
+<section class="trip-updates wa-stack wa-gap-s" aria-labelledby="trip-updates-heading">
+  <h2 id="trip-updates-heading" class="trip-detail__section-title wa-heading-xl">{% translate "Sign up for updates" %}</h2>
+  <p class="trip-updates__copy wa-body-m">
+    {% translate "Sign up for our updates and get a discount on early trip announcements." %}
+  </p>
+  {% if signed_up %}
+    <wa-callout variant="success">
+      {% translate "You’re on the list. We’ll send trip updates and your reservation discount." %}
+    </wa-callout>
+  {% endif %}
+  <form class="trip-updates__form wa-cluster wa-align-items-end wa-gap-s" method="post">
+    {% csrf_token %}
+    <wa-input
+      type="email"
+      name="email"
+      size="s"
+      label="{% translate 'Email' %}"
+      placeholder="{% translate 'you@example.com' %}"
+      autocomplete="email"
+      required
+    ></wa-input>
+    <wa-button type="submit" variant="brand" appearance="outlined" size="s">{% translate "Sign up" %}</wa-button>
+  </form>
+</section>

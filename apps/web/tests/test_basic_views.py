@@ -14,6 +14,7 @@ class TestBasicViews(TestViewBase):
             response, reverse("web:trip_detail", args=["quiet-week-cyclades"])
         )
         self.assertNotContains(response, "Party flotilla, Split")
+        self.assertContains(response, "images/trips/quiet-week-cyclades.jpg")
 
     def test_landing_page_authenticated_stays_on_landing(self):
         user = CustomUser.objects.create_user(username="landing@example.com", password="12345")
@@ -37,11 +38,47 @@ class TestBasicViews(TestViewBase):
         response = self._assert_200(url)
         self.assertTemplateUsed(response, "web/trip_detail.html")
         self.assertContains(response, "Quiet week, Cyclades")
-        self.assertContains(response, "Skipper Nikos")
+        self.assertContains(response, "Your skipper")
+        self.assertContains(response, "The boat")
+        self.assertContains(response, "Route")
+        self.assertContains(response, "Nikos")
+        self.assertContains(response, "Kufner 57")
+        self.assertContains(response, "16.78 m")
+        self.assertContains(response, "Join us")
+        self.assertContains(response, "€1,450 – €1,850 per person")
+        self.assertContains(response, reverse("web:trip_reserve", args=["quiet-week-cyclades"]))
         self.assertContains(response, reverse("web:home"))
+        self.assertContains(response, "<wa-carousel")
+        self.assertContains(response, "mouse-dragging")
+        self.assertContains(response, "images/trips/quiet-week-cyclades.jpg")
+        self.assertContains(response, "images/trips/family-week-stockholm.jpg")
+        self.assertContains(response, "images/kufner57/interior-saloon.jpg")
+        self.assertContains(response, 'id="trip-map"')
+        self.assertContains(response, "Lavrion")
+        self.assertContains(response, "37.7144")
 
     def test_trip_detail_unknown_slug_is_404(self):
         response = self.client.get(reverse("web:trip_detail", args=["not-a-trip"]))
+        self.assertEqual(response.status_code, 404)
+
+    def test_trip_reserve(self):
+        url = reverse("web:trip_reserve", args=["quiet-week-cyclades"])
+        response = self._assert_200(url)
+        self.assertTemplateUsed(response, "web/trip_reserve.html")
+        self.assertContains(response, "Reserve")
+        self.assertContains(response, "Quiet week, Cyclades")
+        self.assertContains(response, reverse("web:trip_detail", args=["quiet-week-cyclades"]))
+        self.assertContains(response, "images/kufner57/nexus/kufner_deck_mid_resolution.png")
+        self.assertContains(response, "images/kufner57/interior-cabin-double-twin.jpg")
+        self.assertContains(response, "images/kufner57/interior-saloon.jpg")
+        self.assertContains(response, "Aft cabin, port")
+        self.assertContains(response, "Triple bunk")
+        self.assertContains(response, "Order")
+        self.assertContains(response, 'id="trip-reserve-hits"')
+        self.assertContains(response, 'id="trip-reserve-zones"')
+
+    def test_trip_reserve_unknown_slug_is_404(self):
+        response = self.client.get(reverse("web:trip_reserve", args=["not-a-trip"]))
         self.assertEqual(response.status_code, 404)
 
     def test_terms(self):

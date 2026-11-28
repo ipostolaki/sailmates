@@ -1,16 +1,16 @@
 {% extends "web/wa_base.html" %}
 {% load i18n %}
+{% load static %}
 
 {% block body %}
 <main>
   <section class="landing-hero wa-stack wa-gap-m wa-align-items-center wa-text-center">
     <div class="landing-hero__copy wa-stack wa-gap-m wa-align-items-center">
       <h1 class="landing-hero__slogan wa-stack wa-gap-2xs wa-heading-4xl">
-        <span>Choose your vibe.</span>
-        <span>Join your tribe.</span>
+        <span>{{ page_title }}</span>
       </h1>
       <p class="landing-hero__lede wa-body-l wa-color-text-quiet wa-text-pretty">
-        Thematic sailing trips for like-minded people.
+        Sailing trips for like-minded people.
       </p>
     </div>
   </section>
@@ -25,23 +25,21 @@
         >
           <wa-card with-media>
             <div slot="media" class="wa-frame:landscape landing-trip-card__photo">
-              <div class="wa-stack wa-align-items-center wa-gap-xs wa-caption-s">
-                <wa-icon name="sailboat"></wa-icon>
-                <span>{{ trip.destination }}</span>
-              </div>
+              <img src="{% static trip.photo %}" alt="{{ trip.photo_alt }}" width="1600" height="1067">
             </div>
             <div class="wa-stack wa-gap-s">
               <h3 id="landing-trip-{{ trip.slug }}" class="landing-trip-card__title wa-heading-m">{{ trip.title }}</h3>
               <p class="landing-trip-card__meta wa-caption-m wa-color-text-quiet">{{ trip.dates }}</p>
               <p class="landing-trip-card__meta wa-caption-m">{{ trip.crew }}</p>
-              <div class="wa-cluster">
-                <wa-tag size="s" variant="{{ trip.vibe_variant }}" pill>{{ trip.vibe }}</wa-tag>
-              </div>
             </div>
           </wa-card>
         </a>
       {% endfor %}
     </div>
   </section>
+
+  <div class="landing-updates">
+    {% include "web/components/trip_updates_signup.html" %}
+  </div>
 </main>
 {% endblock %}

@@ -1,35 +1,119 @@
 {% extends "web/wa_base.html" %}
 {% load i18n %}
+{% load static %}
+{% load django_vite %}
+
+{% block page_head %}
+  {% vite_asset 'assets/javascript/trip-map.js' %}
+{% endblock %}
 
 {% block body %}
 <main class="wa-base-main trip-detail wa-stack wa-gap-xl">
-  <p class="trip-detail__back">
-    <a href="{% url 'web:home' %}">{% translate "All trips" %}</a>
-  </p>
-
-  <article class="wa-stack wa-gap-l">
-    <div class="wa-frame:landscape trip-detail__photo">
-      <div class="wa-stack wa-align-items-center wa-gap-xs wa-caption-s">
-        <wa-icon name="sailboat"></wa-icon>
-        <span>{{ trip.destination }}</span>
-      </div>
-    </div>
-
-    <div class="wa-stack wa-gap-s">
-      <div class="wa-cluster">
-        <wa-tag size="s" variant="{{ trip.vibe_variant }}" pill>{{ trip.vibe }}</wa-tag>
-      </div>
+  <article class="wa-stack wa-gap-2xl">
+    <header class="wa-stack wa-gap-s">
       <h1 class="trip-detail__title wa-heading-3xl">{{ trip.title }}</h1>
       <p class="trip-detail__meta wa-body-m wa-color-text-quiet">{{ trip.dates }}</p>
-      <p class="trip-detail__meta wa-body-m">{{ trip.crew }}</p>
-    </div>
+      <p class="trip-detail__lede wa-body-l wa-color-text-quiet">{{ trip.lede }}</p>
+      <wa-carousel
+        class="trip-detail__gallery"
+        pagination
+        navigation
+        mouse-dragging
+        loop
+      >
+        {% for slide in trip.gallery %}
+          <wa-carousel-item>
+            <img src="{% static slide.photo %}" alt="{{ slide.photo_alt }}" width="1600" height="1067">
+          </wa-carousel-item>
+        {% endfor %}
+      </wa-carousel>
+    </header>
 
-    <div class="trip-detail__copy wa-stack wa-gap-m wa-prose">
-      <p class="wa-body-l">{{ trip.lede }}</p>
-      {% for paragraph in trip.body %}
-        <p>{{ paragraph }}</p>
-      {% endfor %}
-    </div>
+    <section class="trip-detail__section wa-stack wa-gap-l" aria-labelledby="trip-section-route">
+      <h2 id="trip-section-route" class="trip-detail__section-title wa-heading-xl">{% translate "Route" %}</h2>
+      <div class="trip-detail__section-body wa-stack wa-gap-l">
+        {{ trip.stops|json_script:"trip-route-stops" }}
+        <div
+          id="trip-map"
+          class="trip-detail__map"
+          role="region"
+          aria-label="{% translate 'Sailing route' %}"
+        ></div>
+        <div class="trip-detail__facts wa-stack wa-gap-s wa-prose">
+          <p class="wa-body-m wa-color-text-quiet">{{ trip.destination }}</p>
+          <ul class="trip-detail__fact-list">
+            {% for fact in trip.route_facts %}
+              <li>{{ fact }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="trip-detail__section wa-stack wa-gap-l" aria-labelledby="trip-section-skipper">
+      <h2 id="trip-section-skipper" class="trip-detail__section-title wa-heading-xl">{% translate "Your skipper" %}</h2>
+      <div class="trip-detail__section-body trip-detail__profile wa-grid wa-gap-l">
+        <div
+          class="trip-detail__portrait"
+          role="img"
+          aria-label="{% blocktranslate with name=trip.skipper_name %}Portrait of {{ name }}{% endblocktranslate %}"
+        >
+          <span class="trip-detail__portrait-initial wa-heading-xl" aria-hidden="true">{{ trip.skipper_name|slice:":1" }}</span>
+        </div>
+        <div class="trip-detail__facts wa-stack wa-gap-s wa-prose">
+          <p class="wa-heading-m">{{ trip.skipper_name }}</p>
+          <ul class="trip-detail__fact-list">
+            {% for fact in trip.skipper_facts %}
+              <li>{{ fact }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="trip-detail__section wa-stack wa-gap-l" aria-labelledby="trip-section-boat">
+      <h2 id="trip-section-boat" class="trip-detail__section-title wa-heading-xl">{% translate "The boat" %}</h2>
+      <div class="trip-detail__section-body wa-stack wa-gap-l">
+        <wa-carousel
+          class="trip-detail__gallery"
+          pagination
+          navigation
+          mouse-dragging
+          loop
+        >
+          {% for slide in trip.boat_gallery %}
+            <wa-carousel-item>
+              <img src="{% static slide.photo %}" alt="{{ slide.photo_alt }}" width="1600" height="1067">
+            </wa-carousel-item>
+          {% endfor %}
+        </wa-carousel>
+        <div class="trip-detail__facts wa-stack wa-gap-s wa-prose">
+          <p class="wa-heading-m">{{ trip.boat_name }}</p>
+          <ul class="trip-detail__fact-list">
+            {% for fact in trip.boat_facts %}
+              <li>{{ fact }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="trip-detail__section wa-stack wa-gap-l" aria-labelledby="trip-section-join">
+      <h2 id="trip-section-join" class="trip-detail__section-title wa-heading-xl">{% translate "Join us" %}</h2>
+      <div class="trip-detail__section-body trip-detail__join wa-flank:end wa-gap-l wa-align-items-center">
+        <div class="trip-detail__facts wa-stack wa-gap-s wa-prose">
+          <p class="trip-detail__price wa-heading-2xl">{{ trip.price_range }}</p>
+          <ul class="trip-detail__fact-list">
+            {% for fact in trip.booking_facts %}
+              <li>{{ fact }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <wa-button href="{% url 'web:trip_reserve' trip.slug %}" variant="brand" size="xl">{% translate "Reserve" %}</wa-button>
+      </div>
+    </section>
+
+    {% include "web/components/trip_updates_signup.html" %}
   </article>
 </main>
 {% endblock %}

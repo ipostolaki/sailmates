@@ -1,0 +1,61 @@
+{% extends "web/wa_base.html" %}
+{% load i18n %}
+{% load static %}
+{% load django_vite %}
+
+{% block page_head %}
+  {% vite_asset 'assets/javascript/trip-reserve.js' %}
+{% endblock %}
+
+{% block body %}
+<main class="wa-base-main trip-reserve wa-stack wa-gap-xl">
+  <p class="trip-detail__back">
+    <a href="{% url 'web:trip_detail' trip.slug %}">{% translate "Back to trip" %}</a>
+  </p>
+
+  <header class="wa-stack wa-gap-s">
+    <h1 class="trip-detail__title wa-heading-3xl">{% translate "Reserve" %}</h1>
+    <p class="wa-body-l wa-color-text-quiet">{{ trip.title }}</p>
+    <p class="wa-body-m wa-color-text-quiet">
+      {% translate "Hover a space on the plan, then click it to order. Bow to the right, port side up." %}
+    </p>
+  </header>
+
+  {{ trip.deck_zones|json_script:"trip-reserve-zones" }}
+  <div
+    class="trip-reserve__workspace wa-flank:end wa-gap-xl wa-align-items-start"
+    id="trip-reserve"
+    data-rate="{{ trip.price_per_person }}"
+    data-empty="{% translate 'Click a cabin on the plan.' %}"
+    data-persons-label="{% translate 'Persons' %}"
+  >
+    <div class="trip-reserve__plan" id="trip-reserve-plan">
+      <img
+        src="{% static trip.deck_plan %}"
+        alt="{% translate 'Kufner 57 deck plan, bow to the right' %}"
+        width="2268"
+        height="790"
+      >
+      <svg
+        id="trip-reserve-hits"
+        viewBox="0 0 2268 790"
+        role="group"
+        aria-label="{% translate 'Cabins on the Kufner 57 plan' %}"
+      ></svg>
+    </div>
+
+    <wa-card class="trip-reserve__order" with-header>
+      <h2 slot="header" class="wa-heading-s">{% translate "Order" %}</h2>
+      <div id="trip-reserve-order" class="wa-stack wa-gap-m"></div>
+    </wa-card>
+  </div>
+
+  <wa-card class="trip-reserve__popup" id="trip-reserve-popup" hidden with-media>
+    <div slot="media" class="wa-frame:landscape">
+      <img class="trip-reserve__popup-photo" alt="">
+    </div>
+    <h3 class="trip-reserve__popup-title wa-heading-s"></h3>
+    <p class="trip-reserve__popup-body wa-caption-s wa-color-text-quiet"></p>
+  </wa-card>
+</main>
+{% endblock %}

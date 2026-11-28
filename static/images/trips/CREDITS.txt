@@ -1,0 +1,20 @@
+Vendored card photos (cached locally). Licenses allow commercial use.
+
+quiet-week-cyclades.jpg
+  Unsplash License — sailboat in the Ionian Sea off Lefkada, Greece
+  (stand-in for the Cyclades; same waters, not the same islands)
+  https://unsplash.com/photos/kW399iZ3OQc
+
+family-week-stockholm.jpg
+  Pexels License — Joerg Hartmann, Stockholm archipelago (pine and granite shore)
+  https://www.pexels.com/photo/serene-summer-landscape-in-stockholm-archipelago-39718946/
+
+trade-wind-surf-canaries.jpg
+  Pexels License — Jess Loiterton, Waimea Bay, Hawaii
+  (stand-in for Canary trade-wind surf; not Lanzarote)
+  https://www.pexels.com/photo/person-surfing-on-sea-waves-4611991/
+
+sunrise-yoga-gocek.jpg
+  Pexels License — Elisa Sammarini, yoga on a sailing yacht
+  (stand-in for Göcek sunrise practice)
+  https://www.pexels.com/photo/woman-posing-on-sailing-yacht-18017553/

@@ -61,6 +61,8 @@ export default defineConfig({
         'wa-base': path.resolve(__dirname, './assets/javascript/wa-base.js'),
         'wa-app': path.resolve(__dirname, './assets/javascript/wa-app.js'),
         'wa-auth': path.resolve(__dirname, './assets/javascript/wa-auth.js'),
+        'trip-map': path.resolve(__dirname, './assets/javascript/trip-map.js'),
+        'trip-reserve': path.resolve(__dirname, './assets/javascript/trip-reserve.js'),
 
       },
 
