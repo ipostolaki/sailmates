@@ -5,4 +5,4 @@
  */
 import '@awesome.me/webawesome/dist/components/page/page.js';
 
-import '../styles/brass/wa-app.css';
+import '../styles/wa/wa-app.css';

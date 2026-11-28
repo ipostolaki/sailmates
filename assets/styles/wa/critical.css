@@ -1,0 +1,14 @@
+/**
+ * First-paint canvas before JS-imported theme CSS arrives.
+ * Force light so a dark OS preference cannot paint a black FOUC.
+ */
+html {
+  color-scheme: light only;
+}
+
+html,
+body {
+  margin: 0;
+  background-color: white;
+  color: #171717;
+}

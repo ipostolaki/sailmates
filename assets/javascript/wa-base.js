@@ -2,7 +2,7 @@
  * Shared Web Awesome public shell (wa_base).
  * Theme + chrome components only — no <wa-page> (that belongs in app_base).
  */
-import './webawesome-brass.js';
+import './webawesome-theme.js';
 import '@awesome.me/webawesome/dist/styles/utilities.css';
 import '@awesome.me/webawesome/dist/styles/native.css';
 import '@awesome.me/webawesome/dist/components/button/button.js';
@@ -10,9 +10,12 @@ import '@awesome.me/webawesome/dist/components/avatar/avatar.js';
 import '@awesome.me/webawesome/dist/components/dropdown/dropdown.js';
 import '@awesome.me/webawesome/dist/components/dropdown-item/dropdown-item.js';
 import '@awesome.me/webawesome/dist/components/callout/callout.js';
+import '@awesome.me/webawesome/dist/components/card/card.js';
 import '@awesome.me/webawesome/dist/components/icon/icon.js';
+import '@awesome.me/webawesome/dist/components/tag/tag.js';
 
-import '../styles/brass/wa-base.css';
+import '../styles/wa/wa-base.css';
+import '../styles/wa/wa-landing.css';
 
 (function () {
   var accountUrls = window.__SAILMATES_ACCOUNT || {};

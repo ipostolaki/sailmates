@@ -1,0 +1,102 @@
+/*
+ * Public landing — hero + trip cards. Theme tokens come from wa-theme-awesome.
+ */
+
+.landing-hero {
+  box-sizing: border-box;
+  min-block-size: 40dvh;
+  padding-block: var(--wa-space-5xl) var(--wa-space-xl);
+  padding-inline: var(--wa-space-xl);
+  justify-content: center;
+}
+
+.landing-hero__slogan {
+  margin: 0;
+}
+
+.landing-hero__lede {
+  margin: 0;
+  max-width: 40ch;
+}
+
+.landing-trips {
+  box-sizing: border-box;
+  padding-block: var(--wa-space-m) var(--wa-space-5xl);
+  padding-inline: var(--wa-space-xl);
+  max-width: var(--wa-content-max, 68rem);
+  margin-inline: auto;
+}
+
+.landing-trips__grid {
+  --min-column-size: 24rem;
+}
+
+.landing-trip-card-link {
+  display: block;
+  min-inline-size: 0;
+  inline-size: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--wa-border-radius-l);
+  cursor: pointer;
+}
+
+.landing-trip-card-link:focus-visible {
+  outline: var(--wa-focus-ring);
+  outline-offset: var(--wa-space-2xs);
+}
+
+.landing-trip-card-link > wa-card {
+  min-inline-size: 0;
+  inline-size: 100%;
+  height: 100%;
+}
+
+.trip-detail__back {
+  margin: 0;
+}
+
+.trip-detail__back a {
+  color: var(--wa-color-text-quiet);
+  text-decoration: none;
+}
+
+.trip-detail__back a:hover,
+.trip-detail__back a:focus-visible {
+  color: var(--wa-color-text-normal);
+}
+
+.trip-detail__photo {
+  display: grid;
+  place-items: center;
+  background-color: var(--wa-color-surface-lowered);
+  color: var(--wa-color-text-quiet);
+  font-size: var(--wa-font-size-s);
+  border-radius: var(--wa-border-radius-m);
+}
+
+.trip-detail__title,
+.trip-detail__meta {
+  margin: 0;
+}
+
+.trip-detail__copy {
+  max-width: 60ch;
+}
+
+.landing-trip-card__photo {
+  display: grid;
+  place-items: center;
+  background-color: var(--wa-color-surface-lowered);
+  color: var(--wa-color-text-quiet);
+  font-size: var(--wa-font-size-s);
+}
+
+.landing-trip-card__title {
+  margin: 0;
+}
+
+.landing-trip-card__meta {
+  margin: 0;
+}

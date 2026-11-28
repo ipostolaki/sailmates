@@ -7,7 +7,7 @@
 {% load django_vite %}
 {% load meta_tags %}
 <!DOCTYPE html>
-<html lang="en" class="wa-theme-brass wa-dark">
+<html lang="en" class="wa-theme-awesome wa-palette-bright wa-brand-blue wa-light">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -17,9 +17,9 @@
   <title>{% block page_title %}{{ project_meta|get_title:page_title }}{% endblock %}</title>
   {% include 'web/components/social_meta.html' %}
 {% endblock meta %}
-  {% include 'web/components/brass_favicon.html' %}
-  {# Dark canvas before JS-imported theme/CSS (avoids white FOUC on full reload). #}
-  <link rel="stylesheet" href="{% vite_asset_url 'assets/styles/brass/critical.css' %}">
+  {% include 'web/components/favicon.html' %}
+  {# Light canvas before JS-imported theme/CSS (avoids unstyled FOUC on full reload). #}
+  <link rel="stylesheet" href="{% vite_asset_url 'assets/styles/wa/critical.css' %}">
   {% if GOOGLE_ANALYTICS_ID %}
     {% include 'web/components/google_analytics.html' %}
   {% endif %}

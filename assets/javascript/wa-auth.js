@@ -8,4 +8,4 @@ import '@awesome.me/webawesome/dist/components/icon/icon.js';
 import '@awesome.me/webawesome/dist/components/callout/callout.js';
 import '@awesome.me/webawesome/dist/components/divider/divider.js';
 
-import '../styles/brass/wa-auth.css';
+import '../styles/wa/wa-auth.css';

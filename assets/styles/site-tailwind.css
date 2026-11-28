@@ -5,7 +5,6 @@
    https://tailwindcss.com/docs/using-with-preprocessors#build-time-imports
 */
 @import './app/tailwind/app-components.css';
-@import './brass/tokens.css';
 
 @config "../../tailwind.config.js";
 
@@ -31,7 +30,7 @@
 }
 
 :root {
-  --primary: var(--color-primary);
-  --danger: var(--color-danger);
-  --success: var(--color-success);
+  --primary: var(--wa-color-brand-fill-loud);
+  --danger: var(--wa-color-danger-fill-loud);
+  --success: var(--wa-color-success-fill-loud);
 }

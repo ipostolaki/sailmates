@@ -1,0 +1,35 @@
+{% extends "web/wa_base.html" %}
+{% load i18n %}
+
+{% block body %}
+<main class="wa-base-main trip-detail wa-stack wa-gap-xl">
+  <p class="trip-detail__back">
+    <a href="{% url 'web:home' %}">{% translate "All trips" %}</a>
+  </p>
+
+  <article class="wa-stack wa-gap-l">
+    <div class="wa-frame:landscape trip-detail__photo">
+      <div class="wa-stack wa-align-items-center wa-gap-xs wa-caption-s">
+        <wa-icon name="sailboat"></wa-icon>
+        <span>{{ trip.destination }}</span>
+      </div>
+    </div>
+
+    <div class="wa-stack wa-gap-s">
+      <div class="wa-cluster">
+        <wa-tag size="s" variant="{{ trip.vibe_variant }}" pill>{{ trip.vibe }}</wa-tag>
+      </div>
+      <h1 class="trip-detail__title wa-heading-3xl">{{ trip.title }}</h1>
+      <p class="trip-detail__meta wa-body-m wa-color-text-quiet">{{ trip.dates }}</p>
+      <p class="trip-detail__meta wa-body-m">{{ trip.crew }}</p>
+    </div>
+
+    <div class="trip-detail__copy wa-stack wa-gap-m wa-prose">
+      <p class="wa-body-l">{{ trip.lede }}</p>
+      {% for paragraph in trip.body %}
+        <p>{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+  </article>
+</main>
+{% endblock %}

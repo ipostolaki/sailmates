@@ -55,7 +55,7 @@ export default defineConfig({
       input: {
         'site-base-css': path.resolve(__dirname, './assets/styles/site-base.css'),
         'site-tailwind-css': path.resolve(__dirname, './assets/styles/site-tailwind.css'),
-        'brass-critical-css': path.resolve(__dirname, './assets/styles/brass/critical.css'),
+        'wa-critical-css': path.resolve(__dirname, './assets/styles/wa/critical.css'),
         'site': path.resolve(__dirname, './assets/javascript/site.js'),
         'app': path.resolve(__dirname, './assets/javascript/app.js'),
         'wa-base': path.resolve(__dirname, './assets/javascript/wa-base.js'),

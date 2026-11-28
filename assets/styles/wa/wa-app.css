@@ -1,6 +1,5 @@
 /*
  * Logged-in app shell (<wa-page> + navigation sidebar).
- * Theme tokens: wa-theme-brass.css. Public chrome: wa-base.css.
  */
 
 html,
@@ -19,29 +18,26 @@ wa-page.wa-app-page[view='mobile'] {
 }
 
 wa-page.wa-app-page::part(header) {
-  padding: var(--chrome-inset, var(--wa-space-m));
+  padding: var(--wa-space-m);
   background: transparent;
   gap: 0;
 }
 
-/* Beat wa-page ::slotted([slot='header']) padding/background so glass can show. */
 wa-page.wa-app-page > header.wa-chrome-bar[slot='header'] {
   width: 100%;
   box-sizing: border-box;
   flex-wrap: nowrap;
   gap: var(--wa-space-m);
-  background: color-mix(in srgb, var(--bg-elev, var(--wa-color-surface-raised)) 78%, transparent);
+  background: color-mix(in srgb, var(--wa-color-surface-raised) 78%, transparent);
   padding-block: var(--wa-space-s);
   padding-inline: var(--wa-space-m);
 }
 
 @media (prefers-reduced-transparency: reduce) {
   wa-page.wa-app-page > header.wa-chrome-bar[slot='header'] {
-    background: var(--bg-elev, var(--wa-color-surface-raised));
+    background: var(--wa-color-surface-raised);
   }
 }
-
-/* Brand wordmark: shared .logo-lockup from wa-brand.css (via wa-base.css) */
 
 .wa-app-nav-title {
   font-size: var(--wa-font-size-xs);
@@ -84,7 +80,7 @@ wa-page.wa-app-page > header.wa-chrome-bar[slot='header'] {
 .wa-app-main {
   box-sizing: border-box;
   width: 100%;
-  max-width: var(--max, 72rem);
+  max-width: var(--wa-content-max, 72rem);
 }
 
 .wa-app-messages {
@@ -95,7 +91,6 @@ wa-page.wa-app-page > header.wa-chrome-bar[slot='header'] {
   display: none !important;
 }
 
-/* Settings / profile content panel inside the app shell */
 .app-card {
   box-sizing: border-box;
   padding: var(--wa-space-l);

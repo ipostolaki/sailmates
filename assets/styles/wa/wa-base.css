@@ -1,6 +1,6 @@
 /*
  * WA public chrome layout (topbar / main / footer).
- * Theme tokens live in wa-theme-brass.css — keep page CSS token-based.
+ * Theme tokens come from Web Awesome Awesome (wa-theme-awesome).
  */
 
 @import "./wa-brand.css";
@@ -27,8 +27,8 @@ body {
   align-items: center;
   column-gap: var(--wa-space-m);
   width: auto;
-  margin-block-start: var(--chrome-inset, var(--wa-space-m));
-  margin-inline: var(--chrome-inset, var(--wa-space-m));
+  margin-block-start: var(--wa-space-m);
+  margin-inline: var(--wa-space-m);
   margin-block-end: 0;
 }
 
@@ -76,14 +76,14 @@ body {
 }
 
 .wa-site-messages {
-  width: min(100% - 2 * var(--wa-space-xl), var(--max));
+  width: min(100% - 2 * var(--wa-space-xl), var(--wa-content-max, 68rem));
   margin-inline: auto;
   padding-block: var(--wa-space-s);
 }
 
 .wa-base-main {
   box-sizing: border-box;
-  width: min(100% - 2 * var(--wa-space-xl), var(--max));
+  width: min(100% - 2 * var(--wa-space-xl), var(--wa-content-max, 68rem));
   margin-inline: auto;
   padding-block: var(--wa-space-2xl) var(--wa-space-3xl);
 }
