@@ -1,6 +1,13 @@
+---
+tags:
+  - meta
+aliases:
+  - Project naming
+---
+
 # Project naming
 
-Candidates for product name and public domain. Re-check availability before registering (WHOIS snapshot below is not a guarantee).
+Candidates for product name and public domain. Re-check availability before registering (WHOIS snapshot below is not a guarantee). See [[Home]].
 
 | name | domain | domain available |
 |------|--------|------------------|

@@ -25,6 +25,7 @@ _dist/
 .env
 .env.production
 .DS_Store
+.obsidian/
 .direnv
 .envrc
 # compiled static files are built in dev/deploy

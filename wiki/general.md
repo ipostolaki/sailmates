@@ -1,6 +1,15 @@
+---
+tags:
+  - meta
+aliases:
+  - General
+---
+
 # General
 
 Sailmates is a Django application with Web Awesome public UI, HTMX, and Vite. This wiki holds project notes that are not tied to a single feature or runbook.
+
+Open the `wiki/` folder as an Obsidian vault. Start from [[Home]].
 
 ## Where to look
 
@@ -25,10 +34,8 @@ make bootstrap-dev-users
 
 App: http://localhost:8001/ — dev users `admin@sailmates.local` / `admin`, `dev@sailmates.local` / `dev`.
 
-## Wiki index
+## Notes
 
-- **general.md** (this page) — project overview and pointers
-- [project-naming.md](project-naming.md) — name and domain candidates
-- [trips.md](trips.md) — trip concepts
-
-Add more pages under `wiki/` as needed.
+- [[Home]] — vault map
+- [[project-naming|Project naming]] — name and domain candidates
+- [[trips|Trips]] — trip concepts

@@ -1,6 +1,13 @@
+---
+tags:
+  - domain/trips
+aliases:
+  - Trips
+---
+
 # Trips
 
-Mockup sailing trips content.
+Mockup sailing trips content. See [[Home]] and [[General]].
 
 ## Trip 1 — Sailing yogis
 
