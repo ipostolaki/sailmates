@@ -1,6 +1,6 @@
 # Trips
 
-Product trip concepts and positioning notes.
+Mockup sailing trips content.
 
 ## Trip 1 — Sailing yogis
 
@@ -18,9 +18,6 @@ Trade winds
 
 Sailing retreats for traders.
 
-
 ## Trip 4 - Digital nomads
-
-## Trip 5 - Asian delight - going coconuts
 
 ## Trip 6 - Astrology

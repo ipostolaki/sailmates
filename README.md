@@ -1,8 +1,10 @@
 # Sailmates
 
-Boilerplate for a Django project with WebSocket support (Django Channels). It is infrastructure and base code only — no domain logic.
+Sailmates is a sailing-trips booking platform. Crew browse trips that fit them — destination, dates, skipper, boat — and book a berth. Skippers publish those trips and keep cabin availability in step with the boat’s deck layout, so each cabin can be opened, held, or sold independently.
 
-Web Awesome chrome, Vite, and Huey (defined, not started by default).
+Booking is cabin-aware: on the reserve step, crew see the same deck plan the skipper uses, pick a cabin that is actually free, and know which space they are reserving.
+
+The app is Django with Web Awesome chrome, Vite, and Huey (defined, not started by default).
 
 ## Stack
 
@@ -50,11 +52,7 @@ Templates include `{% vite_hmr_client %}`. The browser opens a WebSocket to Vite
 
 `django-vite` switches on `DEBUG` / `DJANGO_VITE_DEV_MODE`: live Vite URLs in development, hashed files under `static/` in production.
 
-**`vite_proxy`:** Django Channels app that forwards `/static/` (and the HMR WebSocket) to the Vite container when you hit Django directly (`http://localhost:8001`) with no reverse-proxy path split. Dev compose has no Caddy; this is the usual path.
-
-### WebSockets
-
-ASGI uses Django Channels (`project/asgi.py`) with an **in-memory** channel layer. The only wired consumer is `vite_proxy`’s Vite HMR proxy. App-domain WebSockets are not implemented yet; Channels is in the stack so they can be added without a new ASGI setup.
+**`vite_proxy`:** forwards `/static/` (and the HMR WebSocket) to the Vite container when you hit Django directly (`http://localhost:8001`) with no reverse-proxy path split. Dev compose has no Caddy; this is the usual path. The HMR WebSocket hop uses Django Channels (`ViteWebSocketProxy`); HTTP `/static/` is a normal Django view. Channels is not used for app-domain WebSockets. Native `make dev` talks to Vite on `:5173` and skips this proxy.
 
 ### Docker
 

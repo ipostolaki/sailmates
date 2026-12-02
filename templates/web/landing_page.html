@@ -30,7 +30,16 @@
             <div class="wa-stack wa-gap-s">
               <h3 id="landing-trip-{{ trip.slug }}" class="landing-trip-card__title wa-heading-m">{{ trip.title }}</h3>
               <p class="landing-trip-card__meta wa-caption-m wa-color-text-quiet">{{ trip.dates }}</p>
-              <p class="landing-trip-card__meta wa-caption-m">{{ trip.crew }}</p>
+              <div class="landing-trip-card__facts wa-cluster wa-gap-xl">
+                <div class="wa-stack wa-gap-2xs">
+                  <p class="landing-trip-card__label wa-caption-s wa-color-text-quiet">{% translate "Skipper" %}</p>
+                  <p class="landing-trip-card__meta wa-caption-m">{{ trip.skipper_name }}</p>
+                </div>
+                <div class="wa-stack wa-gap-2xs">
+                  <p class="landing-trip-card__label wa-caption-s wa-color-text-quiet">{% translate "Boat" %}</p>
+                  <p class="landing-trip-card__meta wa-caption-m">{{ trip.boat_name }}</p>
+                </div>
+              </div>
             </div>
           </wa-card>
         </a>
