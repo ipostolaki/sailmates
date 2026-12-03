@@ -201,9 +201,14 @@
   margin: 0;
 }
 
-.landing-trip-card__label,
 .landing-trip-card__meta {
   margin: 0;
+}
+
+.landing-trip-card__label,
+.landing-trip-card__fact {
+  margin: 0;
+  font-weight: var(--wa-font-weight-semibold, 600);
 }
 
 .trip-reserve__workspace {
